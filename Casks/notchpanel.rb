@@ -20,9 +20,10 @@ cask "notchpanel" do
   app "NotchPanel.app"
 
   # Ad-hoc signature plus quarantine is reported as malware / damaged.
-  # Strip quarantine so free Homebrew installs open cleanly.
+  # Strip quarantine, then launch so install feels finished.
   postflight_steps do
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/NotchPanel.app"], must_succeed: false
+    run "/usr/bin/open", args: ["{{appdir}}/NotchPanel.app"], must_succeed: false
   end
 
   uninstall quit: "app.notchpanel.NotchPanel"
@@ -34,11 +35,8 @@ cask "notchpanel" do
 
   caveats do
     <<~EOS
-      NotchPanel is a Mac app (not a shell command). Open it with:
-
-        open -a NotchPanel
-
-      Or launch NotchPanel from Applications / Spotlight.
+      NotchPanel launches after install. Later, open it from Applications
+      or with: open -a NotchPanel
 
       Free install: 30-day mixer trial and 10 MB worldwide Share.
       Buy a license at notchpanel.com, then paste the Polar key in the app
