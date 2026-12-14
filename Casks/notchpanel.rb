@@ -38,8 +38,9 @@ cask "notchpanel" do
       Buy a license in the app (or at notchpanel.com) and paste the Polar key
       under Help → Activation to unlock 2 GB Share and the full mixer.
 
-      First-time tap trust (Homebrew 5+):
+      Install:
         brew trust notchpanel/notchpanel
+        brew install --cask notchpanel
     EOS
   end
 end
