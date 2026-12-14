@@ -21,9 +21,13 @@ cask "notchpanel" do
 
   # Ad-hoc signature plus quarantine is reported as malware / damaged.
   # Strip quarantine, then launch so install feels finished.
+  # Brief delay: LaunchServices can fail if we open the instant the app is moved.
   postflight_steps do
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/NotchPanel.app"], must_succeed: false
-    run "/usr/bin/open", args: ["{{appdir}}/NotchPanel.app"], must_succeed: false
+    run "/bin/zsh", args: [
+      "-c",
+      "sleep 1; /usr/bin/open '{{appdir}}/NotchPanel.app'",
+    ], must_succeed: false
   end
 
   uninstall quit: "app.notchpanel.NotchPanel"
