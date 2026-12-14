@@ -3,6 +3,7 @@
 Homebrew cask for [NotchPanel](https://notchpanel.com).
 
 ```sh
+brew trust notchpanel/notchpanel
 brew install --cask notchpanel/notchpanel/notchpanel
 ```
 

@@ -15,16 +15,14 @@ cask "notchpanel" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "NotchPanel.app"
 
-  # Ad-hoc signature + Gatekeeper quarantine looks like malware / damaged app.
-  # Strip quarantine so the free Homebrew install opens without the scary dialog.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/NotchPanel.app"],
-                   sudo: false
+  # Ad-hoc signature plus quarantine is reported as malware / damaged.
+  # Strip quarantine so free Homebrew installs open cleanly.
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/NotchPanel.app"], must_succeed: false
   end
 
   uninstall quit: "app.notchpanel.NotchPanel"
@@ -34,9 +32,14 @@ cask "notchpanel" do
     "~/Library/Application Support/NotchPanel",
   ]
 
-  caveats <<~EOS
-    Free install includes a 30-day mixer trial and 10 MB worldwide Share.
-    Buy a license in the app (or at notchpanel.com) and paste the Polar key
-    under Help → Activation to unlock 2 GB Share and the full mixer.
-  EOS
+  caveats do
+    <<~EOS
+      Free install includes a 30-day mixer trial and 10 MB worldwide Share.
+      Buy a license in the app (or at notchpanel.com) and paste the Polar key
+      under Help → Activation to unlock 2 GB Share and the full mixer.
+
+      First-time tap trust (Homebrew 5+):
+        brew trust notchpanel/notchpanel
+    EOS
+  end
 end
