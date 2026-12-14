@@ -34,13 +34,15 @@ cask "notchpanel" do
 
   caveats do
     <<~EOS
-      Free install includes a 30-day mixer trial and 10 MB worldwide Share.
-      Buy a license in the app (or at notchpanel.com) and paste the Polar key
-      under Help → Activation to unlock 2 GB Share and the full mixer.
+      NotchPanel is a Mac app (not a shell command). Open it with:
 
-      Install:
-        brew trust notchpanel/notchpanel
-        brew install --cask notchpanel
+        open -a NotchPanel
+
+      Or launch NotchPanel from Applications / Spotlight.
+
+      Free install: 30-day mixer trial and 10 MB worldwide Share.
+      Buy a license at notchpanel.com, then paste the Polar key in the app
+      under Help → Activation for 2 GB Share and the full mixer.
     EOS
   end
 end
