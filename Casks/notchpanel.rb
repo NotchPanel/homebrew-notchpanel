@@ -1,6 +1,6 @@
 cask "notchpanel" do
-  version "1.4.0"
-  sha256 "d09afa7d5f73f448d375cf02701aff7e114361af80c1ee537b15fef986286fa1"
+  version "1.4.1"
+  sha256 "e5cb3546c53022099f3ed725e4a339a1a45235a80ab6f83980d00110b9953705"
 
   url "https://notchpanel.com/NotchPanel.dmg"
   name "NotchPanel"
