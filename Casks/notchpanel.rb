@@ -24,14 +24,6 @@ cask "notchpanel" do
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/NotchPanel.app"], must_succeed: false
   end
 
-  # Launch outside the sandboxed install-steps runner (open needs LaunchServices).
-  postflight do
-    sleep 1
-    system_command "/usr/bin/open",
-                   args: ["#{appdir}/NotchPanel.app"],
-                   must_succeed: false
-  end
-
   uninstall quit: "app.notchpanel.NotchPanel"
 
   zap trash: [
