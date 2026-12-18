@@ -2,16 +2,15 @@ cask "notchpanel" do
   version "1.4.2"
   sha256 "e644ac567947473254f74da8fab86e585e494af6cabe114944a6d5c2d5845ef9"
 
-  url "https://notchpanel.com/NotchPanel.dmg"
+  # GitHub releases — works when notchpanel.com is blocked (new-domain filters).
+  url "https://github.com/NotchPanel/NotchPanel/releases/download/v#{version}/NotchPanel-#{version}.dmg"
   name "NotchPanel"
   desc "Share, mixer, clipboard, and Companion from the Mac notch"
   homepage "https://notchpanel.com/"
 
   livecheck do
-    url "https://notchpanel.com/checkout.json"
-    strategy :json do |json|
-      json["appVersion"]
-    end
+    url :url
+    strategy :github_latest
   end
 
   depends_on arch: :arm64
